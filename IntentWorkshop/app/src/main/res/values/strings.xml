@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">IntentWorkshop</string>
+    <string name="mse412_label">view the mobile software engineering challenges</string>
+    +
+    <string name="mse412_description">Allows the app to open the screen that lists the mobile software engineering challenges.</string>
 </resources>

@@ -1,13 +1,16 @@
 package com.example.intentworkshop
 
+import android.app.AlertDialog
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.ServiceConnection
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -28,8 +31,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.example.intentworkshop.SecondActivity
+
+private const val MSE412_PERMISSION = "com.example.intentworkshop.MSE412"
 
 class MainActivity : ComponentActivity() {
 
@@ -53,8 +59,43 @@ class MainActivity : ComponentActivity() {
 
     private val myBroadcastReceiver = MyBroadcastReceiver()
 
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            Toast.makeText(this, "MSE412 permission granted", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(this, "MSE412 permission denied", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        when {
+            ContextCompat.checkSelfPermission(this, MSE412_PERMISSION) ==
+                    PackageManager.PERMISSION_GRANTED -> {
+                // Already granted, nothing to ask
+            }
+
+            ActivityCompat.shouldShowRequestPermissionRationale(this, MSE412_PERMISSION) -> {
+                AlertDialog.Builder(this)
+                    .setTitle("Permission needed")
+                    .setMessage(
+                        "The second activity is protected by the MSE412 permission. " +
+                                "Please allow it so the challenges can be shown."
+                    )
+                    .setPositiveButton("Continue") { _, _ ->
+                        requestPermissionLauncher.launch(MSE412_PERMISSION)
+                    }
+                    .setNegativeButton("Cancel", null)
+                    .show()
+            }
+
+            else -> {
+                requestPermissionLauncher.launch(MSE412_PERMISSION)
+            }
+        }
 
         setContent {
             val grade by gradeState
