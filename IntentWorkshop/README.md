@@ -1,4 +1,4 @@
-# Assignment 6 - UI Automation Testing
+# Assignment 7 - Custom Permission
 
 ## Device/Emulator
 
@@ -28,10 +28,19 @@ The Main Activity:
 - Dynamically registers MyBroadcastReceiver in onStart() and unregisters it in onStop()
 - Launches the Third Activity (View Image Activity button)
 
+## Custom Permission
+
+- Defined in the manifest as com.example.intentworkshop.MSE412 with protection level
+  "dangerous"
+- Protects the exported Second Activity through android:permission
+- Requested at runtime in MainActivity.onCreate() before the Second Activity is
+  started (check, explain if needed, then request with the RequestPermission contract)
+
 ## Second Activity
 
 The Second Activity:
 
+- Is exported and protected by the MSE412 permission
 - Displays five mobile software engineering challenges
 - Includes a button to return to the Main Activity
 
